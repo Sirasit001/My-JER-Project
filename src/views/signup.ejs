@@ -1,0 +1,20 @@
+<section>
+  <h1>สมัครสมาชิก</h1>
+  <% if (error) { %>
+    <div class="alert error"><%= error %></div>
+  <% } %>
+  <% if (createdId) { %>
+    <div class="alert success">สมัครสำเร็จ! รหัสผู้ใช้ของคุณคือ <strong><%= createdId %></strong></div>
+  <% } %>
+  <form method="post" action="/signup" class="card">
+    <label>ชื่อผู้ใช้
+      <input name="username" required />
+    </label>
+    <label>รหัสผ่าน
+      <input name="password" type="password" required />
+    </label>
+    <button type="submit">สมัคร</button>
+  </form>
+  <p>มีบัญชีแล้ว? <a href="/login">เข้าสู่ระบบ</a></p>
+  </section>
+

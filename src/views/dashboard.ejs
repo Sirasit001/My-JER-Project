@@ -1,0 +1,32 @@
+<section>
+  <form method="post" action="/logout" style="text-align:right">
+    <span>สวัสดี, <strong><%= username %></strong></span>
+    <button type="submit">ออกจากระบบ</button>
+  </form>
+  <h1>ประวัติสถานที่</h1>
+  <form method="get" action="/dashboard" class="card">
+    <label>เลือกสถานที่
+      <select name="placeId" onchange="this.form.submit()">
+        <% places.forEach(p => { %>
+          <option value="<%= p.id %>" <%= Number(selectedId) === p.id ? 'selected' : '' %>><%= p.name %></option>
+        <% }) %>
+      </select>
+    </label>
+  </form>
+
+  <% if (histories.length === 0) { %>
+    <p>ยังไม่มีประวัติ</p>
+  <% } else { %>
+    <ul class="list">
+      <% histories.forEach(h => { %>
+        <li>
+          <div class="date"><%= h.event_date %></div>
+          <div class="details"><%= h.details %></div>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</section>
+
+
+

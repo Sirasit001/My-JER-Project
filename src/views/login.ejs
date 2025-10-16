@@ -1,0 +1,17 @@
+<section>
+  <h1>เข้าสู่ระบบ</h1>
+  <% if (error) { %>
+    <div class="alert error"><%= error %></div>
+  <% } %>
+  <form method="post" action="/login" class="card">
+    <label>ชื่อผู้ใช้
+      <input name="username" required />
+    </label>
+    <label>รหัสผ่าน
+      <input name="password" type="password" required />
+    </label>
+    <button type="submit">เข้าสู่ระบบ</button>
+  </form>
+  <p>ยังไม่มีบัญชี? <a href="/signup">สมัครสมาชิก</a></p>
+  </section>
+
